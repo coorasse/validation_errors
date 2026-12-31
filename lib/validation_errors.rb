@@ -53,4 +53,4 @@ module ValidationErrors
   end
 end
 
-ActiveRecord::Base.include ValidationErrors::Trackable
+ActiveSupport.on_load(:active_record) { include ValidationErrors::Trackable }

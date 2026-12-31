@@ -1,3 +1,9 @@
+## [Unreleased]
+
+- Do not load `ActiveRecord::Base` when the gem is required. Loading it that early made Rails copy an empty
+  `filter_parameters` list into `ActiveRecord::Base.filter_attributes`, so secret columns were not filtered in logged
+  SQL and in `inspect`.
+
 ## [0.3.1] - 2025-08-12
 
 - Documentation changes and some more tests to specify how to track errors on nested associations.
